@@ -8,6 +8,10 @@ Base para criar, em poucas horas, o site de uma **barbearia** (endereço, equipe
 - Barbeiro visagista, tema claro editorial: https://carlosabdoamaral.github.io/template-barbearia/barbeiro/
 - Barbearia, tema industrial: https://carlosabdoamaral.github.io/template-barbearia/industrial/
 
+| Barbearia (desktop) | Barbeiro (celular) | Industrial (desktop) |
+| --- | --- | --- |
+| ![Barbearia, tema escuro com dourado](docs/screenshots/barbearia-desktop.png) | ![Barbeiro, tema claro editorial](docs/screenshots/barbeiro-mobile.png) | ![Barbearia, tema industrial](docs/screenshots/industrial-desktop.png) |
+
 > Tudo no template é fictício: "Barbearia Exemplo", telefone 00 00000-0000, fotos marcadas "FOTO EXEMPLO" e avaliações marcadas "EXEMPLO". Nenhum dado, foto ou logo de negócio real.
 
 ---
@@ -148,6 +152,12 @@ Na primeira vez, em um repositório novo:
 3. Faça push na `main`. O endereço aparece no job "Publicar" e em Settings → Pages.
 
 **Domínio próprio** (registrado em nome do cliente): crie o arquivo `public/CNAME` com o domínio (ex.: `www.barbeariadocliente.com.br`), configure o DNS no registrador (CNAME do `www` para `SEU-USUARIO.github.io`), e em `site.config.ts` use `url: 'https://www.barbeariadocliente.com.br'` e `base: '/'`. Com domínio próprio o `robots.txt` passa a valer, porque fica na raiz.
+
+**Se o job "Publicar" falhar sem rodar nenhum passo**, o ambiente `github-pages` está aceitando outra branch (acontece quando o Pages é ativado antes do primeiro push). Libere a `main`:
+
+```powershell
+gh api -X POST repos/SEU-USUARIO/NOME-DO-REPO/environments/github-pages/deployment-branch-policies -f name=main -f type=branch
+```
 
 No repositório do template, o CI também publica as variações `/barbeiro/` e `/industrial/`. Em repositórios criados a partir dele, isso é desligado automaticamente.
 
