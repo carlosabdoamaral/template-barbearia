@@ -3,7 +3,7 @@
     "collect": {
       "staticDistDir": "./dist-lighthouse",
       "url": ["http://localhost/", "http://localhost/en/", "http://localhost/barbeiro/"],
-      "numberOfRuns": 1,
+      "numberOfRuns": 3,
       "settings": { "formFactor": "mobile", "screenEmulation": { "mobile": true, "width": 412, "height": 823, "deviceScaleFactor": 1.75 } }
     },
     "assert": {
