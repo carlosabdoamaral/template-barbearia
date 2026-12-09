@@ -1,0 +1,105 @@
+name: CI e demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 24
+  # As variações /barbeiro/ e /industrial/ só são geradas no repositório do template.
+  # Em um repositório criado a partir dele (site de cliente), o CI publica só o site.
+  E_TEMPLATE: ${{ github.repository == 'carlosabdoamaral/template-barbearia' }}
+
+jobs:
+  verificar:
+    name: Tipos, testes e build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+
+  lighthouse:
+    name: Lighthouse mobile (≥ 90)
+    needs: verificar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      # Build de auditoria: base "/" e noindex desligado (a meta noindex derrubaria a nota de SEO).
+      # SITE_PERMITIR_EXEMPLO libera a trava de dados de exemplo SÓ para esta auditoria.
+      - name: Build de auditoria
+        env:
+          SITE_BASE: /
+          SITE_NOINDEX: 'false'
+          SITE_PERMITIR_EXEMPLO: '1'
+        run: |
+          npx astro build --outDir dist-lighthouse
+          if [ "$E_TEMPLATE" = "true" ]; then
+            SITE_CONTENT=src/content/exemplo-barbeiro SITE_TEMA=claro-editorial SITE_BASE=/barbeiro npx astro build --outDir dist-lighthouse/barbeiro
+          fi
+      - name: Lighthouse
+        run: |
+          if [ "$E_TEMPLATE" = "true" ]; then
+            npx --yes @lhci/cli@0.15.x autorun
+          else
+            npx --yes @lhci/cli@0.15.x autorun --collect.url=http://localhost/
+          fi
+      - name: Guardar relatórios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: lighthouse-relatorios
+          if-no-files-found: ignore
+
+  demo:
+    name: Publicar demo no GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [verificar, lighthouse]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      # Demo principal (barbearia, tema escuro-dourado) + variações em /barbeiro/ e /industrial/.
+      # Em um site de cliente, basta `npm run build` com os valores de site.config.ts.
+      - name: Build das demos
+        run: |
+          npm run build
+          if [ "$E_TEMPLATE" != "true" ]; then exit 0; fi
+          SITE_CONTENT=src/content/exemplo-barbeiro SITE_TEMA=claro-editorial SITE_BASE=/template-barbearia/barbeiro npx astro build --outDir dist/barbeiro
+          SITE_TEMA=industrial SITE_BASE=/template-barbearia/industrial npx astro build --outDir dist/industrial
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

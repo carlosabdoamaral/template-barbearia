@@ -1,0 +1,95 @@
+---
+import { siteConfig } from '../../site.config';
+import { LOCALES, caminhoIdioma } from '../lib/i18n';
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const { negocio, textos, idioma, idiomas } = Astro.props.ctx;
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="envelope rodape__grade">
+    <p class="rodape__nome">{negocio.nome}</p>
+    {
+      idiomas.length > 1 && (
+        <nav aria-label={textos.ui.idioma}>
+          <ul class="rodape__idiomas">
+            {idiomas.map((i) => (
+              <li>
+                <a href={caminhoIdioma(i)} hreflang={LOCALES[i].lang} lang={LOCALES[i].lang} aria-current={i === idioma ? 'true' : undefined}>
+                  {textos.ui.nomesIdiomas[i]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    <p class="rodape__legal">
+      © {ano} {negocio.nome}. {textos.ui.direitos}
+      {siteConfig.noindex && <span class="rodape__demo">{textos.ui.avisoDemo}</span>}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    padding-block: var(--espaco-7) calc(var(--espaco-7) + 4.5rem);
+    border-top: 1px solid var(--cor-linha);
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto-suave);
+  }
+
+  .rodape__grade {
+    display: grid;
+    gap: var(--espaco-5);
+  }
+
+  .rodape__nome {
+    font-family: var(--fonte-display);
+    font-weight: var(--peso-display);
+    font-stretch: var(--largura-display);
+    text-transform: var(--caixa-display);
+    font-size: 1.75rem;
+    color: var(--cor-texto);
+  }
+
+  .rodape__idiomas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-1) var(--espaco-5);
+  }
+
+  .rodape__idiomas a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .rodape__idiomas a[aria-current] {
+    color: var(--cor-texto);
+  }
+
+  .rodape__demo {
+    display: block;
+    margin-top: var(--espaco-2);
+  }
+
+  @media (min-width: 48rem) {
+    .rodape {
+      padding-bottom: var(--espaco-7);
+    }
+
+    .rodape__grade {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+
+    .rodape__legal {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

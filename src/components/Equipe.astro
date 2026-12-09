@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import CabecaSecao from './CabecaSecao.astro';
+import Icone from './Icone.astro';
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const { negocio, textos } = Astro.props.ctx;
+const t = textos.equipe!;
+const equipe = negocio.tipo === 'barbearia' ? negocio.equipe : [];
+---
+
+<section id="pessoas" class="secao" aria-labelledby="pessoas-titulo">
+  <div class="envelope">
+    <CabecaSecao id="pessoas-titulo" sobretitulo={t.sobretitulo} titulo={t.titulo} intro={t.intro} />
+    <ul class="equipe" role="list">
+      {
+        equipe.map((m) => {
+          const tm = t.membros[m.id];
+          return (
+            <li class="membro revelar">
+              <Image src={m.foto} alt={tm.altFoto} widths={[320, 480, 720]} sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 45vw, 80vw" />
+              <h3 class="membro__nome">{m.nome}</h3>
+              <p class="membro__cargo">{tm.cargo}</p>
+              {tm.bio && <p class="membro__bio">{tm.bio}</p>}
+              {m.instagram && (
+                <a class="membro__rede" href={m.instagram} target="_blank" rel="noopener">
+                  <Icone nome="instagram" />
+                  {textos.ui.instagram}
+                  <span class="sr-only">({textos.ui.abreNovaAba})</span>
+                </a>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .equipe {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 20rem);
+    gap: var(--espaco-5);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margem-lateral);
+    padding-bottom: var(--espaco-4);
+    margin-inline: calc(var(--margem-lateral) * -1);
+    padding-inline: var(--margem-lateral);
+    scrollbar-width: thin;
+  }
+
+  .membro {
+    scroll-snap-align: start;
+    display: grid;
+    gap: var(--espaco-2);
+    align-content: start;
+  }
+
+  .membro :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    margin-bottom: var(--espaco-3);
+    filter: grayscale(0.25);
+  }
+
+  .membro__nome {
+    font-size: 1.5rem;
+  }
+
+  .membro__cargo {
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cor-acento);
+  }
+
+  .membro__bio {
+    color: var(--cor-texto-suave);
+    font-size: 0.9375rem;
+  }
+
+  .membro__rede {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .membro__rede :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  @media (min-width: 52rem) {
+    .equipe {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+
+    .membro:nth-child(3n + 2) {
+      margin-top: var(--espaco-7);
+    }
+  }
+</style>

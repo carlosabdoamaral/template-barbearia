@@ -1,0 +1,99 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# DADOS DO NEGÓCIO (valem para todos os idiomas)
+# Tudo aqui é FICTÍCIO. Troque por dados reais e confirmados com o cliente.
+# Textos visíveis (títulos, descrições, FAQ) ficam em pt-br.yaml, en.yaml e es.yaml.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# "barbearia" (negócio com endereço e equipe) ou "barbeiro" (marca pessoal de visagismo).
+# Para "barbeiro", veja o exemplo completo em src/content/exemplo-barbeiro/.
+tipo: barbearia
+
+nome: Barbearia Exemplo
+# logo: ../../assets/logo.svg   # opcional; sem logo, o nome aparece em texto
+
+contato:
+  telefone: "00 00000-0000"
+  whatsapp: "5500000000000"     # DDI + DDD + número, só dígitos
+  # email: contato@exemplo.com
+
+redes:
+  instagram: https://www.instagram.com/perfil.exemplo.template/
+
+# Link do botão "Agendar horário".
+# plataforma: whatsapp | appbarber | farol | booksy | trinks | outro
+# Com "whatsapp", o link abre a conversa com a mensagem de whatsapp.mensagem (no arquivo do idioma).
+# Com as outras, informe url: com o link de agendamento do cliente na plataforma.
+agendamento:
+  plataforma: whatsapp
+  # plataforma: appbarber
+  # url: https://link-de-agendamento-do-cliente
+
+endereco:
+  logradouro: Rua Exemplo
+  numero: "000"
+  bairro: Bairro Exemplo
+  cidade: Cidade Exemplo
+  uf: SC
+  cep: 00000-000
+  pais: BR
+
+horarios:
+  - { dias: [ter, qua, qui, sex], abre: "09:00", fecha: "20:00" }
+  - { dias: [sab], abre: "08:00", fecha: "18:00" }
+
+faixaPreco: $$
+
+imagens:
+  hero: ../../assets/exemplo/hero.jpg
+  og: ../../assets/exemplo/og.jpg
+
+# Preço em reais (0 = sob consulta), duração em minutos. Valores de EXEMPLO: confirme com o cliente.
+# Nome e descrição de cada serviço ficam em servicos.itens no arquivo de cada idioma.
+servicos:
+  - { id: corte, categoria: cabelo, preco: 50, duracao: 45 }
+  - { id: corte-tesoura, categoria: cabelo, preco: 70, duracao: 60 }
+  - { id: pezinho, categoria: cabelo, preco: 20, duracao: 15 }
+  - { id: barba, categoria: barba, preco: 40, duracao: 30 }
+  - { id: barboterapia, categoria: barba, preco: 60, duracao: 45 }
+  - { id: corte-barba, categoria: combos, preco: 85, duracao: 75 }
+  - { id: visagismo, categoria: combos, preco: 180, aPartirDe: true, duracao: 90 }
+
+equipe:
+  - { id: profissional-1, nome: Profissional Exemplo 1, foto: ../../assets/exemplo/equipe-01.jpg }
+  - { id: profissional-2, nome: Profissional Exemplo 2, foto: ../../assets/exemplo/equipe-02.jpg }
+  - { id: profissional-3, nome: Profissional Exemplo 3, foto: ../../assets/exemplo/equipe-03.jpg }
+
+# Fotos de trabalhos. SÓ publique fotos com autorização de quem aparece.
+galeria:
+  - { id: trabalho-1, imagem: ../../assets/exemplo/galeria-01.jpg }
+  - { id: trabalho-2, imagem: ../../assets/exemplo/galeria-02.jpg }
+  - { id: trabalho-3, imagem: ../../assets/exemplo/galeria-03.jpg }
+  - { id: trabalho-4, imagem: ../../assets/exemplo/galeria-04.jpg }
+  - { id: trabalho-5, imagem: ../../assets/exemplo/galeria-05.jpg }
+  - { id: trabalho-6, imagem: ../../assets/exemplo/galeria-06.jpg }
+
+antesDepois:
+  - { id: par-1, antes: ../../assets/exemplo/antes-01.jpg, depois: ../../assets/exemplo/depois-01.jpg }
+  - { id: par-2, antes: ../../assets/exemplo/antes-02.jpg, depois: ../../assets/exemplo/depois-02.jpg }
+
+# AVALIAÇÕES: copie o texto LITERAL da plataforma (Google, Booksy...), com nome e plataforma.
+# Nunca invente, resuma ou "melhore" uma avaliação. Apague "exemplo: true" só de avaliações reais.
+# O build de produção (noindex: false) FALHA se sobrar alguma com exemplo: true.
+avaliacoes:
+  - autor: Cliente Exemplo A
+    plataforma: Google
+    nota: 5
+    idioma: pt-BR
+    texto: "EXEMPLO. Substitua pelo texto literal de uma avaliação real, copiado da plataforma, com autorização quando necessário."
+    exemplo: true
+  - autor: Cliente Exemplo B
+    plataforma: Booksy
+    nota: 5
+    idioma: pt-BR
+    texto: "EXEMPLO. Não invente avaliações. Se o cliente ainda não tem avaliações reais, apague esta lista inteira e a seção some do site."
+    exemplo: true
+  - autor: Cliente Exemplo C
+    plataforma: Google
+    idioma: pt-BR
+    texto: "EXEMPLO. Mantenha o nome como aparece na plataforma e, se possível, o link para a avaliação original."
+    exemplo: true

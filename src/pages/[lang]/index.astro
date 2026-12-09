@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Landing from '../../components/Landing.astro';
+import { siteConfig, idiomaPadrao, type Idioma } from '../../../site.config';
+import { carregarConteudo } from '../../lib/conteudo';
+import { montarContexto } from '../../lib/contexto';
+
+// Uma rota por idioma extra (/en/, /es/). O idioma padrão fica em /.
+export const getStaticPaths = (() =>
+  siteConfig.idiomas.filter((i) => i !== idiomaPadrao).map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const idioma = Astro.params.lang as Idioma;
+const { negocio, textos } = await carregarConteudo(idioma);
+const ctx = montarContexto(negocio, textos, idioma, siteConfig.idiomas);
+---
+
+<Landing ctx={ctx} />

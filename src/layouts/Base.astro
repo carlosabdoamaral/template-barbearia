@@ -1,0 +1,94 @@
+---
+import '@fontsource-variable/bodoni-moda';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/archivo/wdth.css'; // eixos de peso e largura (tema industrial usa a versão condensada)
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { siteConfig, idiomaPadrao } from '../../site.config';
+import { temas, variaveisCss } from '../design/tokens';
+import { LOCALES, caminhoIdioma, comBase, urlAbsoluta } from '../lib/i18n';
+import { jsonLd, serializarJsonLd } from '../lib/seo';
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+  /** Título e descrição próprios (ex.: 404). Sem eles, usa meta do idioma. */
+  titulo?: string;
+  descricao?: string;
+  /** false na 404: sem canonical, hreflang nem JSON-LD, e sempre noindex. */
+  indexavel?: boolean;
+}
+
+const { ctx, titulo, descricao, indexavel = true } = Astro.props;
+const { negocio, textos, idioma, idiomas } = ctx;
+const locale = LOCALES[idioma];
+const tituloFinal = titulo ?? textos.meta.titulo;
+const descricaoFinal = descricao ?? textos.meta.descricao;
+const urlPagina = urlAbsoluta(caminhoIdioma(idioma));
+const og = await getImage({ src: negocio.imagens.og, width: 1200, height: 630, format: 'jpg' });
+const urlOg = urlAbsoluta(og.src);
+const noindex = siteConfig.noindex || !indexavel;
+const tema = temas[siteConfig.tema];
+---
+
+<!doctype html>
+<html lang={locale.lang} data-tema={siteConfig.tema}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloFinal}</title>
+    <meta name="description" content={descricaoFinal} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content={tema.cores.fundo} />
+    <link rel="icon" href={comBase('favicon.svg')} type="image/svg+xml" />
+    <style is:inline set:html={variaveisCss(siteConfig.tema)} />
+
+    {
+      indexavel && (
+        <>
+          <link rel="canonical" href={urlPagina} />
+          {idiomas.map((i) => (
+            <link rel="alternate" hreflang={LOCALES[i].lang} href={urlAbsoluta(caminhoIdioma(i))} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={urlAbsoluta(caminhoIdioma(idiomaPadrao))} />
+        </>
+      )
+    }
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={negocio.nome} />
+    <meta property="og:title" content={tituloFinal} />
+    <meta property="og:description" content={descricaoFinal} />
+    <meta property="og:url" content={urlPagina} />
+    <meta property="og:image" content={urlOg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locale.og} />
+    {idiomas.filter((i) => i !== idioma).map((i) => <meta property="og:locale:alternate" content={LOCALES[i].og} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {
+      indexavel && (
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={serializarJsonLd(
+            jsonLd({ negocio, textos, url: urlPagina, imagem: urlOg, idioma: locale.lang }),
+          )}
+        />
+      )
+    }
+
+    <!--
+      Analytics: o template não carrega nenhum script de terceiros nem usa cookies.
+      Para medir, adicione aqui o snippet (ex.: GA4 com Consent Mode, Plausible, Umami)
+      e um banner de consentimento quando a ferramenta usar cookies. Veja docs/analytics.md.
+    -->
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">{textos.ui.pularConteudo}</a>
+    <slot />
+  </body>
+</html>

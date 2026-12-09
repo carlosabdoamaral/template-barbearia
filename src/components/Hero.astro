@@ -1,0 +1,238 @@
+---
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import { rotuloDias } from '../lib/horarios';
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const { ctx } = Astro.props;
+const { negocio, textos } = ctx;
+const h = textos.hero;
+const primeiroHorario = negocio.horarios[0];
+const fatos = [
+  negocio.endereco && { rotulo: h.fatos.onde, valor: `${negocio.endereco.bairro}, ${negocio.endereco.cidade}` },
+  primeiroHorario && {
+    rotulo: h.fatos.quando,
+    valor: `${rotuloDias(primeiroHorario.dias, textos)} · ${primeiroHorario.abre} ${textos.ui.ate} ${primeiroHorario.fecha}`,
+  },
+  { rotulo: h.fatos.como, valor: textos.ui.plataformas[negocio.agendamento.plataforma] },
+].filter(Boolean) as { rotulo: string; valor: string }[];
+---
+
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="envelope hero__grade">
+    <div class="hero__texto">
+      <p class="sobretitulo hero__entra" style="--atraso: 0">{h.sobretitulo}</p>
+      <h1 id="hero-titulo" class="hero__titulo hero__entra" style="--atraso: 1">{h.titulo}</h1>
+      <p class="hero__subtitulo hero__entra" style="--atraso: 2">{h.subtitulo}</p>
+      <div class="hero__acoes hero__entra" style="--atraso: 3">
+        <a class="botao" href={ctx.linkAgendar} data-cta="agendar-hero">
+          <Icone nome="calendario" />
+          {h.cta}
+        </a>
+        <a class="link-seta" href="#servicos">
+          {h.ctaSecundario}
+          <Icone nome="seta" class="icone-seta" />
+        </a>
+      </div>
+    </div>
+
+    <figure class="hero__foto">
+      <div class="hero__moldura">
+      <Image
+        src={negocio.imagens.hero}
+        alt={h.altImagem}
+        widths={[480, 760, 1100, 1500]}
+        sizes="(min-width: 64rem) 40vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      </div>
+    </figure>
+
+    <dl class="hero__fatos">
+      {
+        fatos.map((f) => (
+          <div>
+            <dt>{f.rotulo}</dt>
+            <dd>{f.valor}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--espaco-6) var(--espaco-7);
+    overflow: clip;
+  }
+
+  .hero__grade {
+    display: grid;
+    gap: var(--espaco-6);
+  }
+
+  .hero__texto {
+    display: grid;
+    gap: var(--espaco-5);
+    align-content: start;
+  }
+
+  .hero__titulo {
+    font-size: var(--texto-display);
+    line-height: 0.98;
+  }
+
+  .hero__subtitulo {
+    max-width: 34rem;
+    font-size: var(--texto-medio);
+    color: var(--cor-texto-suave);
+  }
+
+  .hero__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaco-4) var(--espaco-5);
+  }
+
+  .hero__acoes .botao {
+    flex: 1 1 100%;
+  }
+
+  .icone-seta {
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  .hero__foto {
+    position: relative;
+    margin: 0;
+    margin-right: calc(var(--margem-lateral) * -1);
+  }
+
+  .hero__foto::before {
+    content: '';
+    position: absolute;
+    inset: var(--espaco-4) auto calc(var(--espaco-4) * -1) calc(var(--espaco-4) * -1);
+    width: 1px;
+    background: var(--cor-acento);
+  }
+
+  .hero__moldura {
+    overflow: hidden;
+    border-radius: var(--raio);
+  }
+
+  .hero__foto :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    max-height: 70svh;
+    border-radius: var(--raio);
+  }
+
+  .hero__fatos {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--cor-linha);
+  }
+
+  .hero__fatos div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: var(--espaco-4);
+    padding-block: var(--espaco-3);
+    border-bottom: 1px solid var(--cor-linha);
+  }
+
+  .hero__fatos dt {
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+    align-self: center;
+  }
+
+  .hero__fatos dd {
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__entra {
+      animation: hero-entra 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(var(--atraso) * 90ms);
+    }
+
+    .hero__foto :global(img) {
+      animation: hero-foto 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    /* Só transform: o conteúdo já é pintado no primeiro quadro (não atrasa o LCP). */
+    @keyframes hero-entra {
+      from {
+        transform: translateY(1.25rem);
+      }
+    }
+
+    @keyframes hero-foto {
+      from {
+        transform: scale(1.06);
+      }
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .hero__acoes .botao {
+      flex: 0 0 auto;
+    }
+
+    .hero__fatos {
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--cor-linha);
+    }
+
+    .hero__fatos div {
+      grid-template-columns: 1fr;
+      gap: var(--espaco-1);
+      border-bottom: 0;
+      padding-right: var(--espaco-4);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      padding-block: var(--espaco-8) var(--espaco-8);
+    }
+
+    .hero__grade {
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--espaco-5);
+      row-gap: var(--espaco-7);
+    }
+
+    .hero__texto {
+      grid-column: 1 / span 7;
+      align-self: center;
+      gap: var(--espaco-6);
+    }
+
+    .hero__foto {
+      grid-column: 8 / -1;
+      margin-right: 0;
+    }
+
+    .hero__foto :global(img) {
+      max-height: 80vh;
+    }
+
+    .hero__fatos {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

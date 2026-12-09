@@ -1,0 +1,148 @@
+---
+import CabecaSecao from './CabecaSecao.astro';
+import Icone from './Icone.astro';
+import { formatar } from '../lib/i18n';
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const { negocio, textos } = Astro.props.ctx;
+const t = textos.avaliacoes;
+const temExemplo = negocio.avaliacoes.some((a) => a.exemplo);
+---
+
+<section id="avaliacoes" class="secao secao--superficie" aria-labelledby="avaliacoes-titulo">
+  <div class="envelope">
+    <CabecaSecao id="avaliacoes-titulo" sobretitulo={t.sobretitulo} titulo={t.titulo} intro={t.intro} />
+    {temExemplo && <p class="aviso-exemplo" role="note">{t.avisoExemplo}</p>}
+    <ul class="avaliacoes" role="list">
+      {
+        negocio.avaliacoes.map((a) => (
+          <li class="avaliacao revelar">
+            <figure>
+              {a.exemplo && <span class="selo-exemplo">{t.rotuloExemplo}</span>}
+              {a.nota && (
+                <p class="avaliacao__nota" role="img" aria-label={formatar(t.notaRotulo, a.nota)}>
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <Icone nome="estrela" class={i < a.nota! ? 'cheia' : 'vazia'} />
+                  ))}
+                </p>
+              )}
+              <blockquote lang={a.idioma} cite={a.url}>
+                <p>{a.texto}</p>
+              </blockquote>
+              <figcaption>
+                <span class="avaliacao__autor">{a.autor}</span>
+                <span class="avaliacao__fonte">
+                  {a.plataforma}
+                  {a.data && ` · ${a.data}`}
+                </span>
+                {a.url && (
+                  <a href={a.url} target="_blank" rel="noopener">
+                    {t.verNaPlataforma}
+                    <span class="sr-only">({textos.ui.abreNovaAba})</span>
+                  </a>
+                )}
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .aviso-exemplo {
+    margin: calc(var(--espaco-5) * -1) 0 var(--espaco-6);
+    padding: var(--espaco-3) var(--espaco-4);
+    border-left: 3px solid var(--cor-acento);
+    background: var(--cor-fundo);
+    font-size: 0.9375rem;
+  }
+
+  .avaliacoes {
+    display: grid;
+    gap: var(--espaco-6);
+  }
+
+  .avaliacao figure {
+    position: relative;
+    margin: 0;
+    display: grid;
+    gap: var(--espaco-4);
+    padding-top: var(--espaco-5);
+    border-top: 1px solid var(--cor-texto);
+  }
+
+  .selo-exemplo {
+    justify-self: start;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--cor-acento);
+    color: var(--cor-acento);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .avaliacao__nota {
+    display: flex;
+    gap: 2px;
+    color: var(--cor-acento);
+  }
+
+  .avaliacao__nota :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .avaliacao__nota :global(.vazia) {
+    opacity: 0.25;
+  }
+
+  blockquote {
+    margin: 0;
+    font-family: var(--fonte-display);
+    font-stretch: var(--largura-display);
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+    line-height: 1.4;
+  }
+
+  blockquote p::before {
+    content: '“';
+    color: var(--cor-acento);
+  }
+
+  blockquote p::after {
+    content: '”';
+    color: var(--cor-acento);
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-1) var(--espaco-3);
+    font-size: 0.9375rem;
+  }
+
+  .avaliacao__autor {
+    font-weight: 600;
+  }
+
+  .avaliacao__fonte {
+    color: var(--cor-texto-suave);
+  }
+
+  figcaption a {
+    flex-basis: 100%;
+  }
+
+  @media (min-width: 52rem) {
+    .avaliacoes {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--espaco-6);
+    }
+  }
+</style>

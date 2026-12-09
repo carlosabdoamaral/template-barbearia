@@ -1,0 +1,262 @@
+---
+import Icone from './Icone.astro';
+import { linkMapa } from '../lib/agendamento';
+import { tabelaHorarios } from '../lib/horarios';
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const { ctx } = Astro.props;
+const { negocio, textos } = ctx;
+const t = textos.localizacao;
+const e = negocio.endereco;
+const mapa = e && linkMapa(e);
+const horarios = tabelaHorarios(negocio, textos);
+const telefoneLink = `tel:+${negocio.contato.whatsapp}`;
+---
+
+<section id="contato" class="secao" aria-labelledby="contato-titulo">
+  <div class="envelope local">
+    <div class="local__info revelar">
+      <p class="sobretitulo">{t.sobretitulo}</p>
+      <h2 id="contato-titulo" class="local__titulo">{t.titulo}</h2>
+
+      <div class="bloco">
+        <h3 class="bloco__titulo">{t.enderecoRotulo}</h3>
+        {
+          e ? (
+            <address>
+              {e.logradouro}, {e.numero}
+              {e.complemento && `, ${e.complemento}`}
+              <br />
+              {e.bairro}, {e.cidade} - {e.uf}
+              <br />
+              {e.cep}
+            </address>
+          ) : (
+            <p>{t.semEndereco}</p>
+          )
+        }
+      </div>
+
+      {
+        horarios.length > 0 && (
+          <div class="bloco">
+            <h3 class="bloco__titulo">{t.horariosRotulo}</h3>
+            <table class="horarios">
+              <tbody>
+                {horarios.map((h) => (
+                  <tr>
+                    <th scope="row">{h.dias}</th>
+                    <td>{h.horas ?? t.fechado}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
+
+      <div class="bloco">
+        <h3 class="bloco__titulo">{t.contatoRotulo}</h3>
+        <ul class="contatos">
+          <li>
+            <a href={ctx.linkWhatsapp} data-cta="whatsapp-contato">
+              <Icone nome="whatsapp" />
+              {textos.whatsapp.rotulo}
+            </a>
+          </li>
+          <li>
+            <a href={telefoneLink}>
+              <Icone nome="telefone" />
+              <span class="sr-only">{textos.ui.telefone}:</span>
+              {negocio.contato.telefone}
+            </a>
+          </li>
+          {
+            negocio.redes.instagram && (
+              <li>
+                <a href={negocio.redes.instagram} target="_blank" rel="noopener">
+                  <Icone nome="instagram" />
+                  {textos.ui.instagram}
+                  <span class="sr-only">({textos.ui.abreNovaAba})</span>
+                </a>
+              </li>
+            )
+          }
+          {
+            negocio.contato.email && (
+              <li>
+                <a href={`mailto:${negocio.contato.email}`}>
+                  <span class="sr-only">{textos.ui.email}:</span>
+                  {negocio.contato.email}
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </div>
+    </div>
+
+    {
+      mapa && (
+        <div class="mapa revelar" data-mapa={mapa.embed} data-titulo={t.tituloMapa}>
+          <div class="mapa__fachada">
+            <Icone nome="mapa" class="mapa__icone" />
+            <button type="button" class="botao" data-carregar-mapa>
+              {t.carregarMapa}
+            </button>
+            <p class="mapa__aviso">{t.avisoMapa}</p>
+            <a class="link-seta" href={mapa.abrir} target="_blank" rel="noopener">
+              {t.abrirMapa}
+              <span class="sr-only">({textos.ui.abreNovaAba})</span>
+            </a>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  // Fachada do mapa: o iframe do Google só é criado depois do clique (sem cookies até lá).
+  document.querySelectorAll<HTMLElement>('[data-mapa]').forEach((mapa) => {
+    mapa.querySelector('[data-carregar-mapa]')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = mapa.dataset.mapa!;
+      iframe.title = mapa.dataset.titulo ?? '';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.allowFullscreen = true;
+      mapa.replaceChildren(iframe);
+      iframe.focus();
+    });
+  });
+</script>
+
+<style>
+  .local {
+    display: grid;
+    gap: var(--espaco-7);
+  }
+
+  .local__info {
+    display: grid;
+    gap: var(--espaco-6);
+    align-content: start;
+  }
+
+  .local__titulo {
+    font-size: var(--texto-titulo);
+    margin-top: calc(var(--espaco-2) * -1);
+  }
+
+  .bloco {
+    display: grid;
+    gap: var(--espaco-3);
+  }
+
+  .bloco__titulo {
+    font-family: var(--fonte-corpo);
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    font-stretch: 100%;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+  }
+
+  address {
+    font-style: normal;
+    font-size: var(--texto-medio);
+    line-height: 1.5;
+  }
+
+  .horarios {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 26rem;
+  }
+
+  .horarios th,
+  .horarios td {
+    padding-block: var(--espaco-2);
+    border-bottom: 1px solid var(--cor-linha);
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .horarios td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .contatos {
+    display: grid;
+    gap: var(--espaco-1);
+  }
+
+  .contatos a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    min-height: 2.75rem;
+  }
+
+  .contatos :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--cor-acento);
+  }
+
+  .mapa {
+    min-height: 22rem;
+    border: 1px solid var(--cor-linha);
+    background:
+      repeating-linear-gradient(0deg, transparent 0 39px, var(--cor-linha) 39px 40px),
+      repeating-linear-gradient(90deg, transparent 0 39px, var(--cor-linha) 39px 40px),
+      var(--cor-superficie);
+    display: grid;
+  }
+
+  .mapa :global(iframe) {
+    width: 100%;
+    height: 100%;
+    min-height: 22rem;
+    border: 0;
+  }
+
+  .mapa__fachada {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--espaco-4);
+    padding: var(--espaco-6);
+    text-align: center;
+    background: color-mix(in srgb, var(--cor-superficie) 82%, transparent);
+  }
+
+  .mapa__fachada :global(.mapa__icone) {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--cor-acento);
+  }
+
+  .mapa__aviso {
+    max-width: 24rem;
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto-suave);
+  }
+
+  @media (min-width: 64rem) {
+    .local {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--espaco-8);
+    }
+
+    .mapa {
+      min-height: 100%;
+    }
+  }
+</style>

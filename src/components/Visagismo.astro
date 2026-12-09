@@ -1,0 +1,65 @@
+---
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const t = Astro.props.ctx.textos.visagismo;
+---
+
+<section id="visagismo" class="secao secao--superficie" aria-labelledby="visagismo-titulo">
+  <div class="envelope visagismo">
+    <div class="visagismo__cabeca revelar">
+      <p class="sobretitulo">{t.sobretitulo}</p>
+      <h2 id="visagismo-titulo" class="visagismo__titulo">{t.titulo}</h2>
+    </div>
+    <div class="visagismo__corpo revelar">
+      {t.paragrafos.map((p, i) => <p class={i === 0 ? 'visagismo__abre' : undefined}>{p}</p>)}
+      <p class="visagismo__aviso">{t.aviso}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visagismo {
+    display: grid;
+    gap: var(--espaco-6);
+  }
+
+  .visagismo__cabeca {
+    display: grid;
+    gap: var(--espaco-4);
+    align-content: start;
+  }
+
+  .visagismo__titulo {
+    font-size: var(--texto-titulo);
+  }
+
+  .visagismo__corpo {
+    display: grid;
+    gap: var(--espaco-5);
+    max-width: 40rem;
+  }
+
+  .visagismo__abre {
+    font-family: var(--fonte-display);
+    font-stretch: var(--largura-display);
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+    line-height: 1.3;
+  }
+
+  .visagismo__aviso {
+    padding-top: var(--espaco-4);
+    border-top: 1px solid var(--cor-linha);
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto-suave);
+  }
+
+  @media (min-width: 64rem) {
+    .visagismo {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--espaco-8);
+    }
+  }
+</style>

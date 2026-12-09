@@ -1,0 +1,196 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# TEXTOS EM PORTUGUÊS (idioma padrão)
+# Todo texto visível do site está aqui. en.yaml e es.yaml têm a mesma estrutura.
+# Os ids (corte, barba, trabalho-1...) precisam existir em negocio.yaml.
+# ─────────────────────────────────────────────────────────────────────────────
+
+meta:
+  titulo: Barbearia Exemplo · Corte, barba e visagismo em Cidade Exemplo
+  descricao: Barbearia de exemplo para demonstração do template. Corte, barba e visagismo com hora marcada. Substitua por uma descrição real do negócio.
+
+navegacao:
+  rotulo: Navegação principal
+  servicos: Serviços
+  visagismo: Visagismo
+  trabalhos: Trabalhos
+  pessoas: Equipe
+  avaliacoes: Avaliações
+  contato: Como chegar
+  abrirMenu: Abrir menu
+  fecharMenu: Fechar menu
+
+hero:
+  sobretitulo: Barbearia · Cidade Exemplo
+  titulo: Corte preciso, barba no ponto e tempo bem gasto.
+  subtitulo: Texto de exemplo. Diga em uma frase o que o cliente encontra aqui e por que vale marcar um horário.
+  cta: Agendar horário
+  ctaSecundario: Ver serviços e preços
+  altImagem: Foto de exemplo da barbearia, para ser substituída
+  fatos:
+    onde: Onde
+    quando: Quando
+    como: Agenda
+
+servicos:
+  sobretitulo: Serviços
+  titulo: Tabela da casa
+  intro: Preços e durações de exemplo. Confirme todos os valores com o cliente antes de publicar.
+  categorias:
+    cabelo: Cabelo
+    barba: Barba
+    combos: Combinados
+  itens:
+    corte:
+      nome: Corte
+      descricao: Máquina e tesoura, com acabamento e finalização.
+    corte-tesoura:
+      nome: Corte na tesoura
+      descricao: Para cabelos médios e longos.
+    pezinho:
+      nome: Pezinho
+      descricao: Acabamento entre um corte e outro.
+    barba:
+      nome: Barba
+      descricao: Desenho, navalha e toalha quente.
+    barboterapia:
+      nome: Barboterapia
+      descricao: Barba com esfoliação, hidratação e massagem facial.
+    corte-barba:
+      nome: Corte e barba
+      descricao: Os dois serviços no mesmo horário.
+    visagismo:
+      nome: Consultoria de visagismo
+      descricao: Conversa, análise do rosto e do estilo, e um plano de corte e barba.
+  sobConsulta: Sob consulta
+  aPartirDe: a partir de
+  nota: Valores de exemplo. Formas de pagamento e políticas de atraso podem entrar aqui.
+
+visagismo:
+  sobretitulo: Orientação
+  titulo: O que é visagismo
+  paragrafos:
+    - Visagismo é uma forma de pensar o corte e a barba a partir do formato do rosto, dos traços, do tipo de cabelo e do jeito de cada pessoa.
+    - Na prática, é uma conversa antes da tesoura. O profissional observa, pergunta sobre rotina e preferências e sugere caminhos. A decisão final é sempre sua.
+  aviso: Conteúdo de orientação geral. Não substitui avaliação individual e não promete resultado.
+
+galeria:
+  sobretitulo: Trabalhos
+  titulo: Antes, depois e o dia a dia
+  intro: Fotos de exemplo. Publique só imagens com autorização de quem aparece.
+  tituloAntesDepois: Antes e depois
+  rotuloAntes: Antes
+  rotuloDepois: Depois
+  itens:
+    trabalho-1: Foto de exemplo de um corte, para ser substituída
+    trabalho-2: Foto de exemplo de uma barba, para ser substituída
+    trabalho-3: Foto de exemplo do ambiente, para ser substituída
+    trabalho-4: Foto de exemplo de um acabamento, para ser substituída
+    trabalho-5: Foto de exemplo de um corte, para ser substituída
+    trabalho-6: Foto de exemplo de ferramentas, para ser substituída
+  pares:
+    par-1:
+      legenda: Exemplo de legenda. Descreva o serviço feito, sem prometer resultado.
+      altAntes: Foto de exemplo do antes, para ser substituída
+      altDepois: Foto de exemplo do depois, para ser substituída
+    par-2:
+      legenda: Exemplo de legenda para o segundo par.
+      altAntes: Foto de exemplo do antes, para ser substituída
+      altDepois: Foto de exemplo do depois, para ser substituída
+
+equipe:
+  sobretitulo: Equipe
+  titulo: Quem atende
+  intro: Nomes, cargos e fotos de exemplo.
+  membros:
+    profissional-1:
+      cargo: Barbeiro e visagista
+      bio: Uma frase curta sobre a especialidade. Só fatos confirmados.
+      altFoto: Foto de exemplo do profissional 1, para ser substituída
+    profissional-2:
+      cargo: Barbeiro
+      bio: Uma frase curta sobre a especialidade.
+      altFoto: Foto de exemplo do profissional 2, para ser substituída
+    profissional-3:
+      cargo: Barbeiro
+      altFoto: Foto de exemplo do profissional 3, para ser substituída
+
+avaliacoes:
+  sobretitulo: Avaliações
+  titulo: Quem já sentou na cadeira
+  intro: Citações literais, com nome e plataforma.
+  rotuloExemplo: Exemplo
+  avisoExemplo: As avaliações abaixo são exemplos do template e não foram escritas por clientes.
+  notaRotulo: "{n} de 5"
+  verNaPlataforma: Ver na plataforma
+
+localizacao:
+  sobretitulo: Visite
+  titulo: Endereço e horários
+  enderecoRotulo: Endereço
+  horariosRotulo: Horários
+  contatoRotulo: Contato
+  fechado: Fechado
+  semEndereco: Atendimento com hora marcada. Combine o local pelo WhatsApp.
+  carregarMapa: Carregar mapa
+  avisoMapa: O mapa é do Google e só carrega se você clicar. Ao carregar, o Google pode usar cookies.
+  abrirMapa: Abrir no Google Maps
+  tituloMapa: Mapa com a localização
+
+faq:
+  sobretitulo: Dúvidas
+  titulo: Perguntas frequentes
+  itens:
+    - pergunta: Preciso agendar ou posso chegar na hora?
+      resposta: Resposta de exemplo. Explique como funciona a agenda e se há encaixes.
+    - pergunta: Quais formas de pagamento vocês aceitam?
+      resposta: Resposta de exemplo. Liste só as formas confirmadas com o cliente.
+    - pergunta: Quanto tempo dura a consultoria de visagismo?
+      resposta: Resposta de exemplo. Use a duração cadastrada na tabela de serviços.
+    - pergunta: Tem estacionamento por perto?
+      resposta: Resposta de exemplo. Só informe o que for verdade e estiver confirmado.
+
+ctaFinal:
+  titulo: Sua cadeira está esperando.
+  texto: Escolha o horário pelo canal de agendamento e chegue no horário. O resto é com a gente.
+  cta: Agendar horário
+
+whatsapp:
+  mensagem: Olá! Vi o site e gostaria de agendar um horário.
+  rotulo: WhatsApp
+  rotuloFlutuante: Conversar no WhatsApp
+
+ui:
+  pularConteudo: Pular para o conteúdo
+  inicio: Início
+  idioma: Idioma
+  nomesIdiomas:
+    pt-br: Português
+    en: English
+    es: Español
+  minutos: "{n} min"
+  ate: a
+  dias:
+    seg: Seg
+    ter: Ter
+    qua: Qua
+    qui: Qui
+    sex: Sex
+    sab: Sáb
+    dom: Dom
+  abreNovaAba: abre em nova aba
+  instagram: Instagram
+  telefone: Telefone
+  email: E-mail
+  direitos: Todos os direitos reservados.
+  avisoDemo: Site de demonstração com dados fictícios.
+  plataformas:
+    whatsapp: pelo WhatsApp
+    appbarber: pelo AppBarber
+    farol: pelo Farol da Barbearia
+    booksy: pelo Booksy
+    trinks: pelo Trinks
+    outro: on-line
+  pagina404:
+    titulo: Página não encontrada
+    texto: O endereço pode ter mudado. Volte para o início e encontre o que procura por lá.
+    voltar: Voltar ao início

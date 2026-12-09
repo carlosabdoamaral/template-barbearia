@@ -1,0 +1,74 @@
+---
+import Icone from './Icone.astro';
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const { ctx } = Astro.props;
+const t = ctx.textos.ctaFinal;
+---
+
+<section class="cta-final" aria-labelledby="cta-titulo">
+  <div class="envelope cta-final__grade revelar">
+    <h2 id="cta-titulo" class="cta-final__titulo">{t.titulo}</h2>
+    <div class="cta-final__acao">
+      <p>{t.texto}</p>
+      <a class="botao" href={ctx.linkAgendar} data-cta="agendar-final">
+        <Icone nome="calendario" />
+        {t.cta}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-final {
+    padding-block: var(--espaco-8);
+    background: var(--cor-acento);
+    color: var(--cor-acento-texto);
+  }
+
+  .cta-final__grade {
+    display: grid;
+    gap: var(--espaco-6);
+  }
+
+  .cta-final__titulo {
+    font-size: var(--texto-display);
+  }
+
+  .cta-final__acao {
+    display: grid;
+    gap: var(--espaco-5);
+    align-content: end;
+    max-width: 28rem;
+  }
+
+  .cta-final .botao {
+    background: var(--cor-acento-texto);
+    border-color: var(--cor-acento-texto);
+    color: var(--cor-acento);
+  }
+
+  .cta-final .botao:hover {
+    background: transparent;
+    color: var(--cor-acento-texto);
+  }
+
+  .cta-final :focus-visible {
+    outline-color: var(--cor-acento-texto);
+  }
+
+  @media (min-width: 64rem) {
+    .cta-final {
+      padding-block: var(--espaco-9);
+    }
+
+    .cta-final__grade {
+      grid-template-columns: 7fr 4fr;
+      align-items: end;
+      gap: var(--espaco-8);
+    }
+  }
+</style>

@@ -1,0 +1,192 @@
+# TEXTOS EN ESPAÑOL. Misma estructura que pt-br.yaml.
+
+meta:
+  titulo: Barbearia Exemplo · Corte, barba y visagismo en Cidade Exemplo
+  descricao: Barbería de ejemplo para la demostración de la plantilla. Corte, barba y visagismo con cita previa. Sustituye por una descripción real del negocio.
+
+navegacao:
+  rotulo: Navegación principal
+  servicos: Servicios
+  visagismo: Visagismo
+  trabalhos: Trabajos
+  pessoas: Equipo
+  avaliacoes: Opiniones
+  contato: Cómo llegar
+  abrirMenu: Abrir menú
+  fecharMenu: Cerrar menú
+
+hero:
+  sobretitulo: Barbería · Cidade Exemplo
+  titulo: Corte preciso, barba en su punto y tiempo bien invertido.
+  subtitulo: Texto de ejemplo. Di en una frase qué encuentra aquí el cliente y por qué vale la pena reservar.
+  cta: Reservar cita
+  ctaSecundario: Ver servicios y precios
+  altImagem: Foto de ejemplo de la barbería, para sustituir
+  fatos:
+    onde: Dónde
+    quando: Cuándo
+    como: Reservas
+
+servicos:
+  sobretitulo: Servicios
+  titulo: Carta de la casa
+  intro: Precios y duraciones de ejemplo. Confirma todos los valores con el cliente antes de publicar.
+  categorias:
+    cabelo: Cabello
+    barba: Barba
+    combos: Combinados
+  itens:
+    corte:
+      nome: Corte
+      descricao: Máquina y tijera, con acabado y peinado.
+    corte-tesoura:
+      nome: Corte a tijera
+      descricao: Para cabello medio y largo.
+    pezinho:
+      nome: Perfilado de nuca
+      descricao: Retoque entre un corte y otro.
+    barba:
+      nome: Barba
+      descricao: Diseño, navaja y toalla caliente.
+    barboterapia:
+      nome: Tratamiento de barba
+      descricao: Barba con exfoliación, hidratación y masaje facial.
+    corte-barba:
+      nome: Corte y barba
+      descricao: Los dos servicios en la misma cita.
+    visagismo:
+      nome: Consulta de visagismo
+      descricao: Conversación, análisis del rostro y del estilo, y un plan de corte y barba.
+  sobConsulta: A consultar
+  aPartirDe: desde
+  nota: Valores de ejemplo. Aquí pueden ir las formas de pago y la política de retrasos.
+
+visagismo:
+  sobretitulo: Orientación
+  titulo: Qué es el visagismo
+  paragrafos:
+    - El visagismo es una forma de pensar el corte y la barba a partir de la forma del rostro, los rasgos, el tipo de cabello y el estilo de cada persona.
+    - En la práctica, es una conversación antes de la tijera. El profesional observa, pregunta por la rutina y las preferencias y sugiere opciones. La decisión final siempre es tuya.
+  aviso: Contenido de orientación general. No sustituye una valoración individual y no promete resultados.
+
+galeria:
+  sobretitulo: Trabajos
+  titulo: Antes, después y el día a día
+  intro: Fotos de ejemplo. Publica solo imágenes con autorización de quien aparece.
+  tituloAntesDepois: Antes y después
+  rotuloAntes: Antes
+  rotuloDepois: Después
+  itens:
+    trabalho-1: Foto de ejemplo de un corte, para sustituir
+    trabalho-2: Foto de ejemplo de una barba, para sustituir
+    trabalho-3: Foto de ejemplo del local, para sustituir
+    trabalho-4: Foto de ejemplo de un acabado, para sustituir
+    trabalho-5: Foto de ejemplo de un corte, para sustituir
+    trabalho-6: Foto de ejemplo de herramientas, para sustituir
+  pares:
+    par-1:
+      legenda: Pie de foto de ejemplo. Describe el servicio, sin prometer resultados.
+      altAntes: Foto de ejemplo del antes, para sustituir
+      altDepois: Foto de ejemplo del después, para sustituir
+    par-2:
+      legenda: Pie de foto de ejemplo para el segundo par.
+      altAntes: Foto de ejemplo del antes, para sustituir
+      altDepois: Foto de ejemplo del después, para sustituir
+
+equipe:
+  sobretitulo: Equipo
+  titulo: Quién te atiende
+  intro: Nombres, cargos y fotos de ejemplo.
+  membros:
+    profissional-1:
+      cargo: Barbero y visagista
+      bio: Una frase corta sobre su especialidad. Solo hechos confirmados.
+      altFoto: Foto de ejemplo del profesional 1, para sustituir
+    profissional-2:
+      cargo: Barbero
+      bio: Una frase corta sobre su especialidad.
+      altFoto: Foto de ejemplo del profesional 2, para sustituir
+    profissional-3:
+      cargo: Barbero
+      altFoto: Foto de ejemplo del profesional 3, para sustituir
+
+avaliacoes:
+  sobretitulo: Opiniones
+  titulo: Desde la silla
+  intro: Citas literales, con nombre y plataforma.
+  rotuloExemplo: Ejemplo
+  avisoExemplo: Las opiniones de abajo son ejemplos de la plantilla y no fueron escritas por clientes.
+  notaRotulo: "{n} de 5"
+  verNaPlataforma: Ver en la plataforma
+
+localizacao:
+  sobretitulo: Visítanos
+  titulo: Dirección y horarios
+  enderecoRotulo: Dirección
+  horariosRotulo: Horarios
+  contatoRotulo: Contacto
+  fechado: Cerrado
+  semEndereco: Atención con cita previa. Acuerda el lugar por WhatsApp.
+  carregarMapa: Cargar mapa
+  avisoMapa: El mapa es de Google y solo se carga si haces clic. Al cargarlo, Google puede usar cookies.
+  abrirMapa: Abrir en Google Maps
+  tituloMapa: Mapa con la ubicación
+
+faq:
+  sobretitulo: Dudas
+  titulo: Preguntas frecuentes
+  itens:
+    - pergunta: ¿Necesito reservar o puedo llegar sin cita?
+      resposta: Respuesta de ejemplo. Explica cómo funciona la agenda y si hay huecos libres.
+    - pergunta: ¿Qué formas de pago aceptan?
+      resposta: Respuesta de ejemplo. Enumera solo las formas confirmadas con el cliente.
+    - pergunta: ¿Cuánto dura la consulta de visagismo?
+      resposta: Respuesta de ejemplo. Usa la duración indicada en la tabla de servicios.
+    - pergunta: ¿Hay aparcamiento cerca?
+      resposta: Respuesta de ejemplo. Informa solo lo que sea cierto y esté confirmado.
+
+ctaFinal:
+  titulo: Tu silla te espera.
+  texto: Elige el horario en el canal de reservas y llega a tiempo. Del resto nos ocupamos nosotros.
+  cta: Reservar cita
+
+whatsapp:
+  mensagem: ¡Hola! Vi la web y me gustaría reservar una cita.
+  rotulo: WhatsApp
+  rotuloFlutuante: Escribir por WhatsApp
+
+ui:
+  pularConteudo: Saltar al contenido
+  inicio: Inicio
+  idioma: Idioma
+  nomesIdiomas:
+    pt-br: Português
+    en: English
+    es: Español
+  minutos: "{n} min"
+  ate: a
+  dias:
+    seg: Lun
+    ter: Mar
+    qua: Mié
+    qui: Jue
+    sex: Vie
+    sab: Sáb
+    dom: Dom
+  abreNovaAba: se abre en una pestaña nueva
+  instagram: Instagram
+  telefone: Teléfono
+  email: Correo
+  direitos: Todos los derechos reservados.
+  avisoDemo: Sitio de demostración con datos ficticios.
+  plataformas:
+    whatsapp: por WhatsApp
+    appbarber: por AppBarber
+    farol: por Farol da Barbearia
+    booksy: por Booksy
+    trinks: por Trinks
+    outro: en línea
+  pagina404:
+    titulo: Página no encontrada
+    texto: Puede que la dirección haya cambiado. Vuelve al inicio para encontrar lo que buscas.
+    voltar: Volver al inicio

@@ -1,0 +1,192 @@
+# TEXTS IN ENGLISH. Same structure as pt-br.yaml.
+
+meta:
+  titulo: Barbearia Exemplo · Haircuts, beard and visagism in Cidade Exemplo
+  descricao: Example barbershop for the template demo. Haircuts, beard care and visagism by appointment. Replace with a real description of the business.
+
+navegacao:
+  rotulo: Main navigation
+  servicos: Services
+  visagismo: Visagism
+  trabalhos: Work
+  pessoas: Team
+  avaliacoes: Reviews
+  contato: Find us
+  abrirMenu: Open menu
+  fecharMenu: Close menu
+
+hero:
+  sobretitulo: Barbershop · Cidade Exemplo
+  titulo: Precise cuts, sharp beards and time well spent.
+  subtitulo: Example text. Say in one sentence what clients find here and why it is worth booking.
+  cta: Book an appointment
+  ctaSecundario: See services and prices
+  altImagem: Example photo of the barbershop, to be replaced
+  fatos:
+    onde: Where
+    quando: When
+    como: Booking
+
+servicos:
+  sobretitulo: Services
+  titulo: House menu
+  intro: Example prices and durations. Confirm every value with the client before publishing.
+  categorias:
+    cabelo: Hair
+    barba: Beard
+    combos: Combos
+  itens:
+    corte:
+      nome: Haircut
+      descricao: Clippers and scissors, with finishing and styling.
+    corte-tesoura:
+      nome: Scissor cut
+      descricao: For medium and long hair.
+    pezinho:
+      nome: Neckline cleanup
+      descricao: A quick tidy-up between cuts.
+    barba:
+      nome: Beard
+      descricao: Shaping, straight razor and hot towel.
+    barboterapia:
+      nome: Beard treatment
+      descricao: Beard with exfoliation, hydration and facial massage.
+    corte-barba:
+      nome: Haircut and beard
+      descricao: Both services in one appointment.
+    visagismo:
+      nome: Visagism consultation
+      descricao: A conversation, face and style analysis, and a plan for hair and beard.
+  sobConsulta: On request
+  aPartirDe: from
+  nota: Example prices. Payment methods and lateness policies can go here.
+
+visagismo:
+  sobretitulo: Guidance
+  titulo: What is visagism
+  paragrafos:
+    - Visagism is a way of planning a haircut and beard around face shape, features, hair type and personal style.
+    - In practice, it is a conversation before the scissors. The barber observes, asks about routine and preferences and suggests options. The final decision is always yours.
+  aviso: General guidance only. It does not replace an individual assessment and does not promise results.
+
+galeria:
+  sobretitulo: Work
+  titulo: Before, after and everyday work
+  intro: Example photos. Only publish images with permission from the people shown.
+  tituloAntesDepois: Before and after
+  rotuloAntes: Before
+  rotuloDepois: After
+  itens:
+    trabalho-1: Example photo of a haircut, to be replaced
+    trabalho-2: Example photo of a beard, to be replaced
+    trabalho-3: Example photo of the shop, to be replaced
+    trabalho-4: Example photo of a finish, to be replaced
+    trabalho-5: Example photo of a haircut, to be replaced
+    trabalho-6: Example photo of tools, to be replaced
+  pares:
+    par-1:
+      legenda: Example caption. Describe the service, without promising results.
+      altAntes: Example before photo, to be replaced
+      altDepois: Example after photo, to be replaced
+    par-2:
+      legenda: Example caption for the second pair.
+      altAntes: Example before photo, to be replaced
+      altDepois: Example after photo, to be replaced
+
+equipe:
+  sobretitulo: Team
+  titulo: Who will see you
+  intro: Example names, roles and photos.
+  membros:
+    profissional-1:
+      cargo: Barber and visagist
+      bio: One short sentence about their specialty. Confirmed facts only.
+      altFoto: Example photo of professional 1, to be replaced
+    profissional-2:
+      cargo: Barber
+      bio: One short sentence about their specialty.
+      altFoto: Example photo of professional 2, to be replaced
+    profissional-3:
+      cargo: Barber
+      altFoto: Example photo of professional 3, to be replaced
+
+avaliacoes:
+  sobretitulo: Reviews
+  titulo: From the chair
+  intro: Literal quotes, with name and platform.
+  rotuloExemplo: Example
+  avisoExemplo: The reviews below are template examples and were not written by clients.
+  notaRotulo: "{n} out of 5"
+  verNaPlataforma: View on platform
+
+localizacao:
+  sobretitulo: Visit
+  titulo: Address and hours
+  enderecoRotulo: Address
+  horariosRotulo: Hours
+  contatoRotulo: Contact
+  fechado: Closed
+  semEndereco: By appointment only. Arrange the location on WhatsApp.
+  carregarMapa: Load map
+  avisoMapa: The map is provided by Google and only loads if you click. Once loaded, Google may use cookies.
+  abrirMapa: Open in Google Maps
+  tituloMapa: Map with the location
+
+faq:
+  sobretitulo: Questions
+  titulo: Frequently asked questions
+  itens:
+    - pergunta: Do I need to book or can I walk in?
+      resposta: Example answer. Explain how booking works and whether walk-ins are possible.
+    - pergunta: Which payment methods do you accept?
+      resposta: Example answer. List only methods confirmed with the client.
+    - pergunta: How long does the visagism consultation take?
+      resposta: Example answer. Use the duration listed in the services table.
+    - pergunta: Is there parking nearby?
+      resposta: Example answer. Only state what is true and confirmed.
+
+ctaFinal:
+  titulo: Your chair is waiting.
+  texto: Pick a time through the booking channel and arrive on time. We take care of the rest.
+  cta: Book an appointment
+
+whatsapp:
+  mensagem: Hi! I saw the website and would like to book an appointment.
+  rotulo: WhatsApp
+  rotuloFlutuante: Chat on WhatsApp
+
+ui:
+  pularConteudo: Skip to content
+  inicio: Home
+  idioma: Language
+  nomesIdiomas:
+    pt-br: Português
+    en: English
+    es: Español
+  minutos: "{n} min"
+  ate: to
+  dias:
+    seg: Mon
+    ter: Tue
+    qua: Wed
+    qui: Thu
+    sex: Fri
+    sab: Sat
+    dom: Sun
+  abreNovaAba: opens in a new tab
+  instagram: Instagram
+  telefone: Phone
+  email: Email
+  direitos: All rights reserved.
+  avisoDemo: Demo website with fictional data.
+  plataformas:
+    whatsapp: via WhatsApp
+    appbarber: via AppBarber
+    farol: via Farol da Barbearia
+    booksy: via Booksy
+    trinks: via Trinks
+    outro: online
+  pagina404:
+    titulo: Page not found
+    texto: The address may have changed. Go back to the home page to find what you need.
+    voltar: Back to home

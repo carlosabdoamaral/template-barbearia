@@ -1,0 +1,141 @@
+---
+import CabecaSecao from './CabecaSecao.astro';
+import { formatar } from '../lib/i18n';
+import { formatarPreco, type Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const { ctx } = Astro.props;
+const { negocio, textos } = ctx;
+const t = textos.servicos;
+
+// Agrupa por categoria, mantendo a ordem em que aparecem no negocio.yaml.
+const grupos = new Map<string, typeof negocio.servicos>();
+for (const s of negocio.servicos) grupos.set(s.categoria, [...(grupos.get(s.categoria) ?? []), s]);
+---
+
+<section id="servicos" class="secao" aria-labelledby="servicos-titulo">
+  <div class="envelope">
+    <CabecaSecao id="servicos-titulo" sobretitulo={t.sobretitulo} titulo={t.titulo} intro={t.intro} />
+
+    <div class="cardapio">
+      {
+        [...grupos].map(([categoria, itens]) => (
+          <div class="categoria revelar">
+            <h3 class="categoria__titulo">{t.categorias[categoria]}</h3>
+            <ul>
+              {itens.map((s) => {
+                const texto = t.itens[s.id];
+                return (
+                  <li class="servico">
+                    <div class="servico__linha">
+                      <span class="servico__nome">{texto.nome}</span>
+                      <span class="servico__pontilhado" aria-hidden="true" />
+                      <span class="servico__preco">
+                        {s.preco === 0 ? (
+                          t.sobConsulta
+                        ) : (
+                          <>
+                            {s.aPartirDe && <span class="servico__apartir">{t.aPartirDe} </span>}
+                            {formatarPreco(s.preco, ctx.intl)}
+                          </>
+                        )}
+                      </span>
+                    </div>
+                    {(texto.descricao || s.duracao) && (
+                      <p class="servico__detalhe">
+                        {texto.descricao}
+                        {s.duracao && <span class="servico__duracao">{formatar(textos.ui.minutos, s.duracao)}</span>}
+                      </p>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    {t.nota && <p class="nota">{t.nota}</p>}
+  </div>
+</section>
+
+<style>
+  .cardapio {
+    display: grid;
+    gap: var(--espaco-7);
+  }
+
+  .categoria__titulo {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+    padding-bottom: var(--espaco-3);
+    border-bottom: 1px solid var(--cor-texto);
+  }
+
+  .servico {
+    padding-block: var(--espaco-4);
+    border-bottom: 1px solid var(--cor-linha);
+  }
+
+  .servico__linha {
+    display: flex;
+    align-items: baseline;
+    gap: var(--espaco-3);
+  }
+
+  .servico__nome {
+    font-size: var(--texto-medio);
+    font-weight: 600;
+  }
+
+  .servico__pontilhado {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 1px dotted var(--cor-texto-suave);
+    transform: translateY(-0.3em);
+  }
+
+  .servico__preco {
+    font-family: var(--fonte-display);
+    font-stretch: var(--largura-display);
+    font-size: var(--texto-medio);
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+    color: var(--cor-acento);
+  }
+
+  .servico__apartir {
+    font-family: var(--fonte-corpo);
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto-suave);
+  }
+
+  .servico__detalhe {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espaco-4);
+    margin-top: var(--espaco-1);
+    font-size: 0.9375rem;
+    color: var(--cor-texto-suave);
+  }
+
+  .servico__duracao {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nota {
+    margin-top: var(--espaco-6);
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto-suave);
+  }
+
+  @media (min-width: 52rem) {
+    .cardapio {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: var(--espaco-8);
+    }
+  }
+</style>

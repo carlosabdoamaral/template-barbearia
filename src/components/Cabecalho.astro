@@ -1,0 +1,319 @@
+---
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import { LOCALES, caminhoIdioma } from '../lib/i18n';
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const { ctx } = Astro.props;
+const { negocio, textos, idioma, idiomas } = ctx;
+const nav = textos.navegacao;
+const temAvaliacoes = negocio.avaliacoes.length > 0;
+const temTrabalhos = negocio.galeria.length + negocio.antesDepois.length > 0;
+const itens = [
+  { href: '#servicos', rotulo: nav.servicos },
+  { href: '#visagismo', rotulo: nav.visagismo },
+  ...(temTrabalhos ? [{ href: '#trabalhos', rotulo: nav.trabalhos }] : []),
+  { href: '#pessoas', rotulo: nav.pessoas },
+  ...(temAvaliacoes ? [{ href: '#avaliacoes', rotulo: nav.avaliacoes }] : []),
+  { href: '#contato', rotulo: nav.contato },
+];
+---
+
+<header class="cabecalho">
+  <div class="envelope cabecalho__barra">
+    <a class="marca" href={caminhoIdioma(idioma)} aria-label={`${negocio.nome}, ${textos.ui.inicio}`}>
+      {
+        negocio.logo ? (
+          <Image src={negocio.logo} alt="" class="marca__logo" loading="eager" />
+        ) : (
+          <span class="marca__nome">{negocio.nome}</span>
+        )
+      }
+    </a>
+
+    <nav class="nav-desktop" aria-label={nav.rotulo}>
+      <ul>
+        {
+          itens.map((i) => (
+            <li>
+              <a href={i.href}>{i.rotulo}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="cabecalho__acoes">
+      {
+        idiomas.length > 1 && (
+          <ul class="idiomas" aria-label={textos.ui.idioma}>
+            {idiomas.map((i) => (
+              <li>
+                <a
+                  href={caminhoIdioma(i)}
+                  hreflang={LOCALES[i].lang}
+                  lang={LOCALES[i].lang}
+                  aria-current={i === idioma ? 'true' : undefined}
+                  title={textos.ui.nomesIdiomas[i]}
+                >
+                  <span aria-hidden="true">{i === 'pt-br' ? 'PT' : i.toUpperCase()}</span>
+                  <span class="sr-only">{textos.ui.nomesIdiomas[i]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <a class="botao botao--compacto" href={ctx.linkAgendar} data-cta="agendar-cabecalho">
+        {textos.hero.cta}
+      </a>
+      <button class="menu-botao" type="button" popovertarget="menu-movel" aria-label={nav.abrirMenu}>
+        <Icone nome="menu" />
+      </button>
+    </div>
+  </div>
+
+  <div id="menu-movel" class="menu-movel" popover>
+    <div class="menu-movel__topo">
+      <span class="marca__nome">{negocio.nome}</span>
+      <button class="menu-botao" type="button" popovertarget="menu-movel" popovertargetaction="hide" aria-label={nav.fecharMenu}>
+        <Icone nome="fechar" />
+      </button>
+    </div>
+    <nav aria-label={nav.rotulo}>
+      <ul class="menu-movel__lista">
+        {
+          itens.map((i, n) => (
+            <li>
+              <a href={i.href} data-fecha-menu>
+                <span class="menu-movel__n" aria-hidden="true">
+                  {String(n + 1).padStart(2, '0')}
+                </span>
+                {i.rotulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a class="botao" href={ctx.linkAgendar} data-cta="agendar-menu">{textos.hero.cta}</a>
+  </div>
+</header>
+
+<script>
+  // Fecha o menu móvel ao escolher um link (o resto do menu funciona sem JavaScript, via popover).
+  const menu = document.getElementById('menu-movel');
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-fecha-menu]')) menu.hidePopover();
+  });
+</script>
+
+<style>
+  .cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--cor-fundo) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cor-linha);
+  }
+
+  .cabecalho__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-4);
+    min-height: 4.25rem;
+  }
+
+  .marca {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .marca__nome {
+    font-family: var(--fonte-display);
+    font-weight: var(--peso-display);
+    font-stretch: var(--largura-display);
+    text-transform: var(--caixa-display);
+    font-size: clamp(1.05rem, 0.8rem + 1.2vw, 1.3rem);
+    white-space: nowrap;
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+  }
+
+  .marca__logo {
+    height: 2.25rem;
+    width: auto;
+  }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  .cabecalho__acoes {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+  }
+
+  .idiomas {
+    display: flex;
+    gap: var(--espaco-1);
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .idiomas a {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.25rem;
+    min-height: 2.75rem;
+    color: var(--cor-texto-suave);
+    text-decoration: none;
+  }
+
+  .idiomas a[aria-current] {
+    color: var(--cor-texto);
+    text-decoration: underline;
+    text-decoration-color: var(--cor-acento);
+    text-underline-offset: 0.45em;
+  }
+
+  .botao--compacto {
+    display: none;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.8125rem;
+  }
+
+  .menu-botao {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio);
+    background: transparent;
+    color: var(--cor-texto);
+    cursor: pointer;
+  }
+
+  .menu-botao svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .menu-movel {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: var(--espaco-4) var(--margem-lateral) var(--espaco-6);
+    border: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    flex-direction: column;
+    gap: var(--espaco-6);
+  }
+
+  .menu-movel:popover-open {
+    display: flex;
+  }
+
+  .menu-movel__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 3.25rem;
+  }
+
+  .menu-movel__lista {
+    display: grid;
+    border-top: 1px solid var(--cor-linha);
+  }
+
+  .menu-movel__lista a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--espaco-4);
+    padding-block: var(--espaco-4);
+    border-bottom: 1px solid var(--cor-linha);
+    font-family: var(--fonte-display);
+    font-weight: var(--peso-display);
+    font-stretch: var(--largura-display);
+    text-transform: var(--caixa-display);
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+    line-height: 1.1;
+    text-decoration: none;
+  }
+
+  .menu-movel__n {
+    font-family: var(--fonte-corpo);
+    font-size: var(--texto-pequeno);
+    color: var(--cor-acento);
+    letter-spacing: 0.1em;
+  }
+
+  .menu-movel .botao {
+    margin-top: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-movel:popover-open {
+      animation: menu-entra 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    @keyframes menu-entra {
+      from {
+        opacity: 0;
+        transform: translateY(-0.75rem);
+      }
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .botao--compacto {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .nav-desktop {
+      display: block;
+    }
+
+    .nav-desktop ul {
+      display: flex;
+      gap: var(--espaco-5);
+    }
+
+    .nav-desktop a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      color: var(--cor-texto-suave);
+      transition: color 0.2s ease;
+    }
+
+    .nav-desktop a:hover {
+      color: var(--cor-texto);
+    }
+
+    .menu-botao {
+      display: none;
+    }
+  }
+</style>

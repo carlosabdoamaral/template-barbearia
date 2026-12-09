@@ -1,0 +1,34 @@
+---
+interface Props {
+  id: string;
+  sobretitulo: string;
+  titulo: string;
+  intro?: string;
+}
+const { id, sobretitulo, titulo, intro } = Astro.props;
+---
+
+<header class="cabeca revelar">
+  <p class="sobretitulo">{sobretitulo}</p>
+  <h2 id={id} class="cabeca__titulo">{titulo}</h2>
+  {intro && <p class="cabeca__intro">{intro}</p>}
+</header>
+
+<style>
+  .cabeca {
+    display: grid;
+    gap: var(--espaco-4);
+    margin-bottom: var(--espaco-7);
+    max-width: 46rem;
+  }
+
+  .cabeca__titulo {
+    font-size: var(--texto-titulo);
+  }
+
+  .cabeca__intro {
+    color: var(--cor-texto-suave);
+    font-size: var(--texto-medio);
+    max-width: 38rem;
+  }
+</style>

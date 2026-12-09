@@ -1,0 +1,182 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# TEXTOS EM PORTUGUÊS (idioma padrão)
+# Todo texto visível do site está aqui. en.yaml e es.yaml têm a mesma estrutura.
+# Os ids (corte, barba, trabalho-1...) precisam existir em negocio.yaml.
+# ─────────────────────────────────────────────────────────────────────────────
+
+meta:
+  titulo: Barbeiro Exemplo · Visagismo e consultoria de imagem masculina
+  descricao: Marca pessoal de exemplo para demonstração do template. Consultoria de visagismo, corte autoral e aulas. Substitua por uma descrição real.
+
+navegacao:
+  rotulo: Navegação principal
+  servicos: Serviços
+  visagismo: Visagismo
+  trabalhos: Trabalhos
+  pessoas: Sobre
+  avaliacoes: Avaliações
+  contato: Como chegar
+  abrirMenu: Abrir menu
+  fecharMenu: Fechar menu
+
+hero:
+  sobretitulo: Visagismo · Consultoria de imagem masculina
+  titulo: Um corte pensado para o seu rosto, não para a moda da semana.
+  subtitulo: Texto de exemplo. Apresente quem é o profissional e o que a consultoria entrega, sem prometer resultado.
+  cta: Agendar horário
+  ctaSecundario: Ver consultorias e aulas
+  altImagem: Retrato de exemplo do profissional, para ser substituído
+  fatos:
+    onde: Onde
+    quando: Quando
+    como: Agenda
+
+servicos:
+  sobretitulo: Consultorias e aulas
+  titulo: Como trabalho
+  intro: Formatos e valores de exemplo. Confirme tudo com o cliente antes de publicar.
+  categorias:
+    consultoria: Consultoria
+    aulas: Aulas para barbeiros
+  itens:
+    consultoria:
+      nome: Consultoria de visagismo
+      descricao: Conversa, análise do rosto e do estilo e um plano de corte e barba por escrito.
+    consultoria-corte:
+      nome: Consultoria com corte
+      descricao: A consultoria seguida do primeiro corte no mesmo encontro.
+    retorno:
+      nome: Retorno
+      descricao: Ajustes no plano depois do primeiro corte.
+    aula-individual:
+      nome: Aula individual
+      descricao: Visagismo aplicado à barbearia, com prática.
+    turma:
+      nome: Turma
+      descricao: Datas e vagas pelo WhatsApp.
+  sobConsulta: Sob consulta
+  aPartirDe: a partir de
+  nota: Valores de exemplo.
+
+visagismo:
+  sobretitulo: Orientação
+  titulo: O que é visagismo
+  paragrafos:
+    - Visagismo é uma forma de pensar o corte e a barba a partir do formato do rosto, dos traços, do tipo de cabelo e do jeito de cada pessoa.
+    - Na prática, é uma conversa antes da tesoura. O profissional observa, pergunta sobre rotina e preferências e sugere caminhos. A decisão final é sempre sua.
+  aviso: Conteúdo de orientação geral. Não substitui avaliação individual e não promete resultado.
+
+galeria:
+  sobretitulo: Trabalhos
+  titulo: Antes, depois e o dia a dia
+  intro: Fotos de exemplo. Publique só imagens com autorização de quem aparece.
+  tituloAntesDepois: Antes e depois
+  rotuloAntes: Antes
+  rotuloDepois: Depois
+  itens:
+    trabalho-1: Foto de exemplo de um corte, para ser substituída
+    trabalho-2: Foto de exemplo de uma barba, para ser substituída
+    trabalho-3: Foto de exemplo do ambiente, para ser substituída
+  pares:
+    par-1:
+      legenda: Exemplo de legenda. Descreva o serviço feito, sem prometer resultado.
+      altAntes: Foto de exemplo do antes, para ser substituída
+      altDepois: Foto de exemplo do depois, para ser substituída
+    par-2:
+      legenda: Exemplo de legenda para o segundo par.
+      altAntes: Foto de exemplo do antes, para ser substituída
+      altDepois: Foto de exemplo do depois, para ser substituída
+
+sobre:
+  sobretitulo: Sobre
+  titulo: Barbeiro Exemplo
+  cargo: Barbeiro e visagista
+  paragrafos:
+    - Texto de exemplo. Conte a trajetória em poucas linhas, com fatos que o cliente confirmou.
+    - Explique o jeito de trabalhar e para quem a consultoria faz sentido.
+  destaques:
+    - Formação de exemplo em visagismo (confirme e cite a instituição)
+    - Exemplo de tempo de experiência (só se for verdade)
+  especialidades:
+    - Visagismo
+    - Consultoria de imagem masculina
+  altRetrato: Retrato de exemplo do profissional, para ser substituído
+
+avaliacoes:
+  sobretitulo: Avaliações
+  titulo: Quem já sentou na cadeira
+  intro: Citações literais, com nome e plataforma.
+  rotuloExemplo: Exemplo
+  avisoExemplo: As avaliações abaixo são exemplos do template e não foram escritas por clientes.
+  notaRotulo: "{n} de 5"
+  verNaPlataforma: Ver na plataforma
+
+localizacao:
+  sobretitulo: Visite
+  titulo: Endereço e horários
+  enderecoRotulo: Endereço
+  horariosRotulo: Horários
+  contatoRotulo: Contato
+  fechado: Fechado
+  semEndereco: Atendimento com hora marcada. Combine o local pelo WhatsApp.
+  carregarMapa: Carregar mapa
+  avisoMapa: O mapa é do Google e só carrega se você clicar. Ao carregar, o Google pode usar cookies.
+  abrirMapa: Abrir no Google Maps
+  tituloMapa: Mapa com a localização
+
+faq:
+  sobretitulo: Dúvidas
+  titulo: Perguntas frequentes
+  itens:
+    - pergunta: Como funciona a consultoria?
+      resposta: Resposta de exemplo. Descreva as etapas reais do atendimento.
+    - pergunta: Preciso levar alguma referência?
+      resposta: Resposta de exemplo.
+    - pergunta: As aulas têm certificado?
+      resposta: Resposta de exemplo. Só afirme o que for verdade.
+
+ctaFinal:
+  titulo: Sua cadeira está esperando.
+  texto: Escolha o horário pelo canal de agendamento e chegue no horário. O resto é com a gente.
+  cta: Agendar horário
+
+whatsapp:
+  mensagem: Olá! Vi o site e gostaria de agendar um horário.
+  rotulo: WhatsApp
+  rotuloFlutuante: Conversar no WhatsApp
+
+ui:
+  pularConteudo: Pular para o conteúdo
+  inicio: Início
+  idioma: Idioma
+  nomesIdiomas:
+    pt-br: Português
+    en: English
+    es: Español
+  minutos: "{n} min"
+  ate: a
+  dias:
+    seg: Seg
+    ter: Ter
+    qua: Qua
+    qui: Qui
+    sex: Sex
+    sab: Sáb
+    dom: Dom
+  abreNovaAba: abre em nova aba
+  instagram: Instagram
+  telefone: Telefone
+  email: E-mail
+  direitos: Todos os direitos reservados.
+  avisoDemo: Site de demonstração com dados fictícios.
+  plataformas:
+    whatsapp: pelo WhatsApp
+    appbarber: pelo AppBarber
+    farol: pelo Farol da Barbearia
+    booksy: pelo Booksy
+    trinks: pelo Trinks
+    outro: on-line
+  pagina404:
+    titulo: Página não encontrada
+    texto: O endereço pode ter mudado. Volte para o início e encontre o que procura por lá.
+    voltar: Voltar ao início

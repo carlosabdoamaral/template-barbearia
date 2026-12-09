@@ -1,0 +1,44 @@
+---
+/**
+ * Página completa. Recebe tudo por props (ctx), sem ler coleções aqui dentro,
+ * para que os testes possam renderizar com dados de exemplo dos dois tipos.
+ */
+import Base from '../layouts/Base.astro';
+import Cabecalho from './Cabecalho.astro';
+import Hero from './Hero.astro';
+import Servicos from './Servicos.astro';
+import Visagismo from './Visagismo.astro';
+import Galeria from './Galeria.astro';
+import Equipe from './Equipe.astro';
+import Sobre from './Sobre.astro';
+import Avaliacoes from './Avaliacoes.astro';
+import Localizacao from './Localizacao.astro';
+import Faq from './Faq.astro';
+import CtaFinal from './CtaFinal.astro';
+import Rodape from './Rodape.astro';
+import WhatsappFlutuante from './WhatsappFlutuante.astro';
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const { ctx } = Astro.props;
+const { negocio } = ctx;
+---
+
+<Base ctx={ctx}>
+  <Cabecalho ctx={ctx} />
+  <main id="conteudo">
+    <Hero ctx={ctx} />
+    <Servicos ctx={ctx} />
+    <Visagismo ctx={ctx} />
+    {negocio.galeria.length + negocio.antesDepois.length > 0 && <Galeria ctx={ctx} />}
+    {negocio.tipo === 'barbearia' ? <Equipe ctx={ctx} /> : <Sobre ctx={ctx} />}
+    {negocio.avaliacoes.length > 0 && <Avaliacoes ctx={ctx} />}
+    <Localizacao ctx={ctx} />
+    <Faq ctx={ctx} />
+    <CtaFinal ctx={ctx} />
+  </main>
+  <Rodape ctx={ctx} />
+  <WhatsappFlutuante ctx={ctx} />
+</Base>

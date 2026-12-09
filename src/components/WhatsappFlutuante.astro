@@ -1,0 +1,46 @@
+---
+import Icone from './Icone.astro';
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const { ctx } = Astro.props;
+---
+
+<a class="whatsapp-flutuante" href={ctx.linkWhatsapp} data-cta="whatsapp-flutuante" aria-label={ctx.textos.whatsapp.rotuloFlutuante}>
+  <Icone nome="whatsapp" />
+</a>
+
+<style>
+  .whatsapp-flutuante {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--cor-acento);
+    color: var(--cor-acento-texto);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
+  }
+
+  .whatsapp-flutuante :global(svg) {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .whatsapp-flutuante:focus-visible {
+    outline-offset: 4px;
+  }
+
+  /* Só no celular: no desktop o contato fica no cabeçalho e na seção de contato. */
+  @media (min-width: 48rem) {
+    .whatsapp-flutuante {
+      display: none;
+    }
+  }
+</style>

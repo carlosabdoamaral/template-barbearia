@@ -1,0 +1,181 @@
+---
+import { Image } from 'astro:assets';
+import CabecaSecao from './CabecaSecao.astro';
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const { negocio, textos } = Astro.props.ctx;
+const t = textos.galeria;
+---
+
+<section id="trabalhos" class="secao" aria-labelledby="trabalhos-titulo">
+  <div class="envelope">
+    <CabecaSecao id="trabalhos-titulo" sobretitulo={t.sobretitulo} titulo={t.titulo} intro={t.intro} />
+
+    {
+      negocio.antesDepois.length > 0 && (
+        <div class="pares">
+          <h3 class="pares__titulo">{t.tituloAntesDepois}</h3>
+          {negocio.antesDepois.map((p) => {
+            const tp = t.pares[p.id];
+            return (
+              <figure class="par revelar">
+                <div class="par__fotos">
+                  <div class="par__foto">
+                    <Image src={p.antes} alt={tp.altAntes} widths={[360, 560, 800]} sizes="(min-width: 64rem) 25vw, 50vw" />
+                    <span class="par__rotulo">{t.rotuloAntes}</span>
+                  </div>
+                  <div class="par__foto">
+                    <Image src={p.depois} alt={tp.altDepois} widths={[360, 560, 800]} sizes="(min-width: 64rem) 25vw, 50vw" />
+                    <span class="par__rotulo par__rotulo--depois">{t.rotuloDepois}</span>
+                  </div>
+                </div>
+                <figcaption>{tp.legenda}</figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      )
+    }
+
+    {
+      negocio.galeria.length > 0 && (
+        <ul class="grade" role="list">
+          {negocio.galeria.map((g, i) => (
+            <li class={`grade__item grade__item--${(i % 6) + 1} revelar`}>
+              <Image src={g.imagem} alt={t.itens[g.id]} widths={[360, 560, 800, 1100]} sizes="(min-width: 64rem) 33vw, 50vw" />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .pares {
+    display: grid;
+    gap: var(--espaco-7);
+    margin-bottom: var(--espaco-8);
+  }
+
+  .pares__titulo {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  }
+
+  .par {
+    margin: 0;
+    display: grid;
+    gap: var(--espaco-3);
+  }
+
+  .par__fotos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .par__foto {
+    position: relative;
+  }
+
+  .par__foto :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .par__rotulo {
+    position: absolute;
+    left: var(--espaco-3);
+    top: var(--espaco-3);
+    padding: 0.2rem 0.55rem;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .par__rotulo--depois {
+    background: var(--cor-acento);
+    color: var(--cor-acento-texto);
+  }
+
+  .par figcaption {
+    font-size: 0.9375rem;
+    color: var(--cor-texto-suave);
+  }
+
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-2);
+  }
+
+  .grade__item {
+    overflow: hidden;
+  }
+
+  .grade__item :global(img) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /* Celular: 1ª e 6ª fotos em largura total, as outras em pares. */
+  .grade__item--1,
+  .grade__item--6 {
+    grid-column: span 2;
+  }
+
+  .grade__item--1 :global(img),
+  .grade__item--6 :global(img) {
+    aspect-ratio: 16 / 11;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .grade__item:hover :global(img) {
+      transform: scale(1.03);
+    }
+  }
+
+  @media (min-width: 52rem) {
+    .pares {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: var(--espaco-6);
+    }
+
+    .pares__titulo {
+      grid-column: 1 / -1;
+    }
+
+    .grade {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--espaco-3);
+    }
+
+    .grade__item--1 {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .grade__item--1 :global(img) {
+      aspect-ratio: auto;
+    }
+
+    /* Desktop: 1ª foto grande (2 × 2) e as outras em uma grade de 3 colunas. */
+    .grade__item--6 {
+      grid-column: auto;
+    }
+
+    .grade__item--6 :global(img) {
+      aspect-ratio: 4 / 5;
+    }
+  }
+</style>

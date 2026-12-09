@@ -1,0 +1,178 @@
+# TEXTOS DE EJEMPLO "barbeiro" EN ESPAÑOL.
+
+meta:
+  titulo: Barbeiro Exemplo · Visagismo y asesoría de imagen masculina
+  descricao: Marca personal de ejemplo para la demostración de la plantilla. Consultas de visagismo, corte de autor y clases. Sustituye por una descripción real.
+
+navegacao:
+  rotulo: Navegación principal
+  servicos: Servicios
+  visagismo: Visagismo
+  trabalhos: Trabajos
+  pessoas: Sobre mí
+  avaliacoes: Opiniones
+  contato: Cómo llegar
+  abrirMenu: Abrir menú
+  fecharMenu: Cerrar menú
+
+hero:
+  sobretitulo: Visagismo · Asesoría de imagen masculina
+  titulo: Un corte pensado para tu rostro, no para la moda de la semana.
+  subtitulo: Texto de ejemplo. Presenta al profesional y lo que entrega la asesoría, sin prometer resultados.
+  cta: Reservar cita
+  ctaSecundario: Ver asesorías y clases
+  altImagem: Retrato de ejemplo del profesional, para sustituir
+  fatos:
+    onde: Dónde
+    quando: Cuándo
+    como: Reservas
+
+servicos:
+  sobretitulo: Asesorías y clases
+  titulo: Cómo trabajo
+  intro: Formatos y precios de ejemplo. Confirma todo con el cliente antes de publicar.
+  categorias:
+    consultoria: Asesoría
+    aulas: Clases para barberos
+  itens:
+    consultoria:
+      nome: Asesoría de visagismo
+      descricao: Conversación, análisis del rostro y del estilo y un plan escrito de corte y barba.
+    consultoria-corte:
+      nome: Asesoría con corte
+      descricao: La asesoría seguida del primer corte en la misma sesión.
+    retorno:
+      nome: Seguimiento
+      descricao: Ajustes del plan después del primer corte.
+    aula-individual:
+      nome: Clase individual
+      descricao: Visagismo aplicado a la barbería, con práctica.
+    turma:
+      nome: Grupo
+      descricao: Fechas y plazas por WhatsApp.
+  sobConsulta: A consultar
+  aPartirDe: desde
+  nota: Valores de ejemplo.
+
+visagismo:
+  sobretitulo: Orientación
+  titulo: Qué es el visagismo
+  paragrafos:
+    - El visagismo es una forma de pensar el corte y la barba a partir de la forma del rostro, los rasgos, el tipo de cabello y el estilo de cada persona.
+    - En la práctica, es una conversación antes de la tijera. El profesional observa, pregunta por la rutina y las preferencias y sugiere opciones. La decisión final siempre es tuya.
+  aviso: Contenido de orientación general. No sustituye una valoración individual y no promete resultados.
+
+galeria:
+  sobretitulo: Trabajos
+  titulo: Antes, después y el día a día
+  intro: Fotos de ejemplo. Publica solo imágenes con autorización de quien aparece.
+  tituloAntesDepois: Antes y después
+  rotuloAntes: Antes
+  rotuloDepois: Después
+  itens:
+    trabalho-1: Foto de ejemplo de un corte, para sustituir
+    trabalho-2: Foto de ejemplo de una barba, para sustituir
+    trabalho-3: Foto de ejemplo del local, para sustituir
+  pares:
+    par-1:
+      legenda: Pie de foto de ejemplo. Describe el servicio, sin prometer resultados.
+      altAntes: Foto de ejemplo del antes, para sustituir
+      altDepois: Foto de ejemplo del después, para sustituir
+    par-2:
+      legenda: Pie de foto de ejemplo para el segundo par.
+      altAntes: Foto de ejemplo del antes, para sustituir
+      altDepois: Foto de ejemplo del después, para sustituir
+
+sobre:
+  sobretitulo: Sobre mí
+  titulo: Barbeiro Exemplo
+  cargo: Barbero y visagista
+  paragrafos:
+    - Texto de ejemplo. Cuenta la trayectoria en pocas líneas, con hechos confirmados por el cliente.
+    - Explica la forma de trabajar y para quién tiene sentido la asesoría.
+  destaques:
+    - Formación de ejemplo en visagismo (confirma y cita la institución)
+    - Ejemplo de años de experiencia (solo si es verdad)
+  especialidades:
+    - Visagismo
+    - Asesoría de imagen masculina
+  altRetrato: Retrato de ejemplo del profesional, para sustituir
+
+avaliacoes:
+  sobretitulo: Opiniones
+  titulo: Desde la silla
+  intro: Citas literales, con nombre y plataforma.
+  rotuloExemplo: Ejemplo
+  avisoExemplo: Las opiniones de abajo son ejemplos de la plantilla y no fueron escritas por clientes.
+  notaRotulo: "{n} de 5"
+  verNaPlataforma: Ver en la plataforma
+
+localizacao:
+  sobretitulo: Visítanos
+  titulo: Dirección y horarios
+  enderecoRotulo: Dirección
+  horariosRotulo: Horarios
+  contatoRotulo: Contacto
+  fechado: Cerrado
+  semEndereco: Atención con cita previa. Acuerda el lugar por WhatsApp.
+  carregarMapa: Cargar mapa
+  avisoMapa: El mapa es de Google y solo se carga si haces clic. Al cargarlo, Google puede usar cookies.
+  abrirMapa: Abrir en Google Maps
+  tituloMapa: Mapa con la ubicación
+
+faq:
+  sobretitulo: Dudas
+  titulo: Preguntas frecuentes
+  itens:
+    - pergunta: ¿Cómo funciona la asesoría?
+      resposta: Respuesta de ejemplo. Describe los pasos reales de la atención.
+    - pergunta: ¿Debo llevar alguna referencia?
+      resposta: Respuesta de ejemplo.
+    - pergunta: ¿Las clases tienen certificado?
+      resposta: Respuesta de ejemplo. Afirma solo lo que sea verdad.
+
+ctaFinal:
+  titulo: Tu silla te espera.
+  texto: Elige el horario en el canal de reservas y llega a tiempo. Del resto nos ocupamos nosotros.
+  cta: Reservar cita
+
+whatsapp:
+  mensagem: ¡Hola! Vi la web y me gustaría reservar una cita.
+  rotulo: WhatsApp
+  rotuloFlutuante: Escribir por WhatsApp
+
+ui:
+  pularConteudo: Saltar al contenido
+  inicio: Inicio
+  idioma: Idioma
+  nomesIdiomas:
+    pt-br: Português
+    en: English
+    es: Español
+  minutos: "{n} min"
+  ate: a
+  dias:
+    seg: Lun
+    ter: Mar
+    qua: Mié
+    qui: Jue
+    sex: Vie
+    sab: Sáb
+    dom: Dom
+  abreNovaAba: se abre en una pestaña nueva
+  instagram: Instagram
+  telefone: Teléfono
+  email: Correo
+  direitos: Todos los derechos reservados.
+  avisoDemo: Sitio de demostración con datos ficticios.
+  plataformas:
+    whatsapp: por WhatsApp
+    appbarber: por AppBarber
+    farol: por Farol da Barbearia
+    booksy: por Booksy
+    trinks: por Trinks
+    outro: en línea
+  pagina404:
+    titulo: Página no encontrada
+    texto: Puede que la dirección haya cambiado. Vuelve al inicio para encontrar lo que buscas.
+    voltar: Volver al inicio

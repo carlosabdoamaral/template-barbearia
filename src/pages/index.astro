@@ -1,0 +1,11 @@
+---
+import Landing from '../components/Landing.astro';
+import { siteConfig, idiomaPadrao } from '../../site.config';
+import { carregarConteudo } from '../lib/conteudo';
+import { montarContexto } from '../lib/contexto';
+
+const { negocio, textos } = await carregarConteudo(idiomaPadrao);
+const ctx = montarContexto(negocio, textos, idiomaPadrao, siteConfig.idiomas);
+---
+
+<Landing ctx={ctx} />

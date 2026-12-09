@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# EXEMPLO DO TIPO "barbeiro": marca pessoal de visagismo (consultoria, aulas, antes e depois).
+# Para usar: copie os arquivos desta pasta para src/content/site/ (substituindo os de lá)
+# ou aponte `conteudo` em site.config.ts para esta pasta. Tudo aqui é FICTÍCIO.
+# ─────────────────────────────────────────────────────────────────────────────
+
+tipo: barbeiro
+
+nome: Barbeiro Exemplo
+
+contato:
+  telefone: "00 00000-0000"
+  whatsapp: "5500000000000"
+
+redes:
+  instagram: https://www.instagram.com/perfil.exemplo.template/
+
+agendamento:
+  plataforma: whatsapp
+
+# Opcional para "barbeiro". Sem endereço, a seção de contato mostra só horários e canais.
+endereco:
+  logradouro: Rua Exemplo
+  numero: "000"
+  complemento: Sala 00
+  bairro: Bairro Exemplo
+  cidade: Cidade Exemplo
+  uf: SC
+  cep: 00000-000
+
+horarios:
+  - { dias: [ter, qua, qui, sex], abre: "10:00", fecha: "19:00" }
+  - { dias: [sab], abre: "09:00", fecha: "14:00" }
+
+imagens:
+  hero: ../../assets/exemplo/retrato.jpg
+  og: ../../assets/exemplo/og.jpg
+
+retrato: ../../assets/exemplo/hero.jpg
+
+# Valores de EXEMPLO: confirme com o cliente.
+servicos:
+  - { id: consultoria, categoria: consultoria, preco: 250, duracao: 90 }
+  - { id: consultoria-corte, categoria: consultoria, preco: 320, duracao: 120 }
+  - { id: retorno, categoria: consultoria, preco: 90, duracao: 45 }
+  - { id: aula-individual, categoria: aulas, preco: 0, duracao: 180 }
+  - { id: turma, categoria: aulas, preco: 0, aPartirDe: false }
+
+galeria:
+  - { id: trabalho-1, imagem: ../../assets/exemplo/galeria-01.jpg }
+  - { id: trabalho-2, imagem: ../../assets/exemplo/galeria-02.jpg }
+  - { id: trabalho-3, imagem: ../../assets/exemplo/galeria-03.jpg }
+
+antesDepois:
+  - { id: par-1, antes: ../../assets/exemplo/antes-01.jpg, depois: ../../assets/exemplo/depois-01.jpg }
+  - { id: par-2, antes: ../../assets/exemplo/antes-02.jpg, depois: ../../assets/exemplo/depois-02.jpg }
+
+avaliacoes:
+  - autor: Cliente Exemplo A
+    plataforma: Google
+    nota: 5
+    texto: "EXEMPLO. Substitua pelo texto literal de uma avaliação real, copiado da plataforma."
+    exemplo: true
+  - autor: Aluno Exemplo B
+    plataforma: Instagram
+    texto: "EXEMPLO. Depoimento de aluno só com autorização e cópia literal da mensagem original."
+    exemplo: true

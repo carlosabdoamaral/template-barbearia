@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import type { Contexto } from '../lib/contexto';
+
+interface Props {
+  ctx: Contexto;
+}
+const { negocio, textos } = Astro.props.ctx;
+const t = textos.sobre!;
+const retrato = negocio.tipo === 'barbeiro' ? negocio.retrato : undefined;
+---
+
+<section id="pessoas" class="secao" aria-labelledby="pessoas-titulo">
+  <div class="envelope sobre">
+    {
+      retrato && (
+        <figure class="sobre__foto revelar">
+          <Image src={retrato} alt={t.altRetrato} widths={[400, 640, 960]} sizes="(min-width: 64rem) 40vw, 100vw" />
+        </figure>
+      )
+    }
+    <div class="sobre__texto revelar">
+      <p class="sobretitulo">{t.sobretitulo}</p>
+      <h2 id="pessoas-titulo" class="sobre__titulo">{t.titulo}</h2>
+      <p class="sobre__cargo">{t.cargo}</p>
+      {t.paragrafos.map((p) => <p>{p}</p>)}
+      {
+        t.destaques.length > 0 && (
+          <ul class="sobre__destaques">
+            {t.destaques.map((d) => (
+              <li>{d}</li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .sobre {
+    display: grid;
+    gap: var(--espaco-6);
+  }
+
+  .sobre__foto {
+    margin: 0;
+  }
+
+  .sobre__foto :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .sobre__texto {
+    display: grid;
+    gap: var(--espaco-4);
+    align-content: center;
+    max-width: 38rem;
+  }
+
+  .sobre__titulo {
+    font-size: var(--texto-titulo);
+  }
+
+  .sobre__cargo {
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cor-acento);
+  }
+
+  .sobre__texto > p:not([class]) {
+    color: var(--cor-texto-suave);
+  }
+
+  .sobre__destaques {
+    margin-top: var(--espaco-3);
+    border-top: 1px solid var(--cor-linha);
+  }
+
+  .sobre__destaques li {
+    padding-block: var(--espaco-3);
+    border-bottom: 1px solid var(--cor-linha);
+  }
+
+  @media (min-width: 64rem) {
+    .sobre {
+      grid-template-columns: 5fr 6fr;
+      gap: var(--espaco-8);
+    }
+  }
+</style>
